@@ -1,0 +1,11 @@
+services:
+  celery-redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:6380:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - celery-redis-data:/data
+
+volumes:
+  celery-redis-data:
